@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tic Tac Toe</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1 class="app-title"> Lavanya's Tic Tac Toe Game</h1>
+      <p class="app-subtitle">Classic 3&times;3 strategy</p>
+    </header>
+
+    <section class="controls" aria-label="Game settings">
+      <div class="segmented-control" role="group" aria-label="Game mode">
+        <button type="button" class="seg-btn is-active" data-mode="pvp" aria-pressed="true">
+          2 Players
+        </button>
+        <button type="button" class="seg-btn" data-mode="ai" aria-pressed="false">
+          U vs Lavanya
+        </button>
+      </div>
+
+      <div class="ai-options" id="aiOptions" hidden>
+        <label class="select-group">
+          <span class="select-label">Difficulty</span>
+          <select id="difficultySelect" aria-label="AI Difficulty">
+            <option value="easy">Easy</option>
+            <option value="medium" selected>Medium</option>
+            <option value="hard">Unbeatable</option>
+          </select>
+        </label>
+
+        <div class="segmented-control compact" role="group" aria-label="Your mark">
+          <button type="button" class="seg-btn is-active" data-human="X" aria-pressed="true">
+            Play X
+          </button>
+          <button type="button" class="seg-btn" data-human="O" aria-pressed="false">
+            Play O
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="scoreboard" aria-label="Scoreboard">
+      <div class="score-card score-x" id="cardX">
+        <span class="score-label" id="labelX">Player X</span>
+        <span class="score-value" id="scoreX">0</span>
+      </div>
+      <div class="score-card score-draw">
+        <span class="score-label">Draws</span>
+        <span class="score-value" id="scoreDraw">0</span>
+      </div>
+      <div class="score-card score-o" id="cardO">
+        <span class="score-label" id="labelO">Player O</span>
+        <span class="score-value" id="scoreO">0</span>
+      </div>
+    </section>
+
+    <div class="status-banner" id="statusBanner" role="status" aria-live="polite">
+      Player X's turn
+    </div>
+
+    <section class="board-wrapper">
+      <div class="board" id="board" role="grid" aria-label="Tic Tac Toe board">
+        <!-- 9 cells generated or declared cleanly -->
+        <button type="button" class="cell" data-index="0" role="gridcell" aria-label="Row 1, Column 1, empty"></button>
+        <button type="button" class="cell" data-index="1" role="gridcell" aria-label="Row 1, Column 2, empty"></button>
+        <button type="button" class="cell" data-index="2" role="gridcell" aria-label="Row 1, Column 3, empty"></button>
+        <button type="button" class="cell" data-index="3" role="gridcell" aria-label="Row 2, Column 1, empty"></button>
+        <button type="button" class="cell" data-index="4" role="gridcell" aria-label="Row 2, Column 2, empty"></button>
+        <button type="button" class="cell" data-index="5" role="gridcell" aria-label="Row 2, Column 3, empty"></button>
+        <button type="button" class="cell" data-index="6" role="gridcell" aria-label="Row 3, Column 1, empty"></button>
+        <button type="button" class="cell" data-index="7" role="gridcell" aria-label="Row 3, Column 2, empty"></button>
+        <button type="button" class="cell" data-index="8" role="gridcell" aria-label="Row 3, Column 3, empty"></button>
+      </div>
+    </section>
+
+    <footer class="actions">
+      <button type="button" class="btn btn-primary" id="newRoundBtn">New Round</button>
+      <button type="button" class="btn btn-secondary" id="resetScoresBtn">Reset Scores</button>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
